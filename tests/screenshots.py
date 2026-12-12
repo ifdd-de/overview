@@ -102,7 +102,8 @@ def take(installation: Path, target: Path) -> None:
             login(page, f"{grafana}/login/generic_oauth", grafana, password)
             page.goto(f"{grafana}/d/ifdd-overview")
             page.get_by_text(GRAFANA_TITLE).first.wait_for()
-            page.wait_for_timeout(5_000)  # the panels load their series after the title
+            # A row of the table: the @id of an object in be (ifdd_id), not "No data".
+            page.get_by_text(re.compile("^" + re.escape(f"{be}/"))).first.wait_for()
             page.screenshot(path=str(target / PICTURES[2]))
         except Exception as error:  # noqa: BLE001 - the page that failed matters, not the type
             if page is not None:
