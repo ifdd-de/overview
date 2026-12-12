@@ -6,6 +6,12 @@ Every shell block of the two pages carries a marker in the line before it:
     <!-- test: full -->          runs on level 3 only (Docker and sudo)
     <!-- test: skip, <reason> --> never runs
 
+A line of its own, not before a block, marks where the screenshots are taken:
+
+    <!-- test: screenshots -->   level 3 with IFDD_README_SCREENSHOTS set:
+                                 tests/screenshots.py writes the pictures of
+                                 docs/screenshots/ into that directory
+
 The level comes from IFDD_README_LEVEL:
 
 1 (default)  no network: both pages have the same blocks, every block is
@@ -25,7 +31,9 @@ from __future__ import annotations
 
 import os
 import re
+import shlex
 import subprocess
+import sys
 import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
@@ -37,9 +45,12 @@ PAGES = (ROOT / "README_1st_en.md", ROOT / "README_1st_de.md")
 LEVEL = int(os.environ.get("IFDD_README_LEVEL", "1"))
 GITHUB = "https://github.com/ifdd-de/"
 GIT_BASE = os.environ.get("IFDD_README_GIT_BASE", "")
+SHOTS = os.environ.get("IFDD_README_SCREENSHOTS", "")
+SCREENSHOTS = ROOT / "tests" / "screenshots.py"
 
 SHELLS = {"bash", "sh"}
 MARKER = re.compile(r"^<!-- test: (run|full|skip, \S.*) -->$")
+SHOT_MARKER = "<!-- test: screenshots -->"
 FENCE = re.compile(r"^```(\S*)\s*$")
 LINK = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)\)")
 RELEASE = re.compile(r"\bv\d{2}\.\d{2}\.\d+\b")
@@ -63,6 +74,8 @@ def parse(text: str, page: str = "page") -> list[Block]:
     while i < len(lines):
         start = FENCE.match(lines[i])
         if not start:
+            if lines[i].strip() == SHOT_MARKER:
+                blocks.append(Block(page, i + 1, "", "screenshots", ""))
             i += 1
             continue
         before = next((s for s in reversed(lines[:i]) if s.strip()), "")
@@ -79,7 +92,9 @@ def parse(text: str, page: str = "page") -> list[Block]:
 
 
 def shell_blocks(path: Path) -> list[Block]:
-    return [b for b in parse(path.read_text(encoding="utf-8"), path.name) if b.lang in SHELLS]
+    """The shell blocks and the screenshot markers of a page, in their order."""
+    blocks = parse(path.read_text(encoding="utf-8"), path.name)
+    return [b for b in blocks if b.lang in SHELLS or b.marker == "screenshots"]
 
 
 def slug(heading: str) -> str:
@@ -115,13 +130,21 @@ def _in_code(text: str) -> list[bool]:
     return flags
 
 
-def script(blocks: list[Block], levels: set[str]) -> str:
-    """One bash script of the selected blocks, each announced by its place."""
+def script(blocks: list[Block], levels: set[str], shots: str = "") -> str:
+    """One bash script of the selected blocks, each announced by its place.
+
+    With shots, a screenshot marker runs tests/screenshots.py with the Python of
+    this test (it has Playwright) for the installation of README_1st.
+    """
     parts = ["set -euo pipefail"]
     for block in blocks:
         if block.marker in levels:
             parts.append(f"printf '\\n>>> %s:%s\\n' {block.page} {block.line}")
             parts.append(block.code)
+        elif block.marker == "screenshots" and shots:
+            parts.append(f"printf '\\n>>> %s:%s\\n' {block.page} {block.line}")
+            command = [sys.executable, str(SCREENSHOTS), "$IFDD_INST", shots]
+            parts.append(" ".join(shlex.quote(c) if c != "$IFDD_INST" else '"$IFDD_INST"' for c in command))
     return "\n".join(parts) + "\n"
 
 
@@ -162,7 +185,7 @@ def failed_block(output: str) -> str:
 
 @pytest.mark.parametrize("page", PAGES, ids=lambda p: p.name)
 def test_every_shell_block_is_marked(page: Path) -> None:
-    blocks = parse(page.read_text(encoding="utf-8"), page.name)
+    blocks = [b for b in parse(page.read_text(encoding="utf-8"), page.name) if b.marker != "screenshots"]
     assert blocks
     assert all(b.lang for b in blocks), [f"{page.name}:{b.line}" for b in blocks if not b.lang]
     unmarked = [f"{page.name}:{b.line}" for b in blocks if b.lang in SHELLS and not b.marker]
@@ -176,7 +199,7 @@ def test_both_languages_have_the_same_blocks() -> None:
 
 @pytest.mark.parametrize("page", PAGES, ids=lambda p: p.name)
 def test_bash_accepts_every_block(page: Path) -> None:
-    for block in shell_blocks(page):
+    for block in (b for b in shell_blocks(page) if b.lang):
         result = subprocess.run(["bash", "-n"], input=block.code, capture_output=True, text=True, check=False)
         assert result.returncode == 0, f"{page.name}:{block.line}: {result.stderr}"
 
@@ -216,6 +239,15 @@ def test_slug_matches_github() -> None:
     assert slug(" 4. Install") == "4-install"
 
 
+def test_the_screenshot_marker_runs_only_when_asked() -> None:
+    blocks = parse("<!-- test: run -->\n```bash\ntrue\n```\n\n<!-- test: screenshots -->\n", "x.md")
+    assert [b.marker for b in blocks] == ["run", "screenshots"]
+    assert "screenshots.py" not in script(blocks, {"run", "full"})
+    with_shots = script(blocks, {"run", "full"}, "/tmp/shots")
+    assert '"$IFDD_INST" /tmp/shots' in with_shots
+    assert ">>> %s:%s" in with_shots
+
+
 def test_a_failing_block_is_reported_with_its_place(tmp_path: Path) -> None:
     blocks = parse("<!-- test: run -->\n```bash\ntrue\n```\n<!-- test: run -->\n```bash\nfalse\n```\n", "x.md")
     result = run_script(script(blocks, {"run"}), fresh_home(tmp_path), timeout=30)
@@ -229,8 +261,12 @@ def test_a_failing_block_is_reported_with_its_place(tmp_path: Path) -> None:
 @pytest.mark.skipif(LEVEL < 2, reason="IFDD_README_LEVEL < 2")
 def test_the_blocks_run(tmp_path: Path) -> None:
     levels = {"run", "full"} if LEVEL >= 3 else {"run"}
+    shots = SHOTS if LEVEL >= 3 else ""
     blocks = shell_blocks(PAGES[0])
-    result = run_script(script(blocks, levels), fresh_home(tmp_path), timeout=7200 if LEVEL >= 3 else 1800)
+    if shots:
+        assert any(b.marker == "screenshots" for b in blocks), f"no {SHOT_MARKER} in {PAGES[0].name}"
+    text = script(blocks, levels, shots)
+    result = run_script(text, fresh_home(tmp_path), timeout=7200 if LEVEL >= 3 else 1800)
     tail = "\n".join(result.stdout.splitlines()[-80:])
     code = result.returncode
     assert code == 0, f"failed in {failed_block(result.stdout)}:\n{tail}"

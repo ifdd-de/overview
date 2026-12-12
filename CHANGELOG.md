@@ -1,13 +1,22 @@
 # Changelog
 
-The version scheme follows the other IFDD repositories: `YY.MM.N`. Earlier
-tags of this repository (up to v26.11.2) have no entries here.
+The version scheme follows the other IFDD repositories: `YY.MM.XY`, X is the
+variant (0 development/demo, 1 first production variant, …), Y the attempt;
+releases before 26.11.11 followed `YY.MM.N`. Earlier tags of this repository
+(up to v26.11.2) have no entries here.
 
 ## [Unreleased]
 
 - README_1st: the honesty notes name the first run of level 3 on GitHub.
 - `test_the_blocks_run` lists the blocks that ran; the workflow shows it
   (`pytest -rP`).
+- CHANGELOG: the version scheme `YY.MM.XY`.
+- Screenshots: `tests/screenshots.py` signs in as `ifdd-demo`, checks the ui
+  dashboard (version of be), the list of products (be answers 200) and the
+  Grafana overview, then takes 1280×800 pictures. Level 3 runs it at the
+  marker in step 5 when `IFDD_README_SCREENSHOTS` is set; the workflow
+  uploads them as the artifact `screenshots` (Playwright pinned in
+  `tests/requirements-full.txt`).
 
 ## [26.12.11] - 2026-12-11
 
