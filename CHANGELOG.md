@@ -27,6 +27,9 @@ releases before 26.11.11 followed `YY.MM.N`. Earlier tags of this repository
 - Screenshots: the Grafana picture waits for a row of "Objects with time
   series" (an @id of be) instead of five seconds; "No data" fails the check
   (ts 26.12.11, re-tagged on 2026-12-12, fixes the query).
+- Screenshots: a fourth picture, `grafana-object.png` (dashboard IFDD object
+  with the curves of the first object); the list of products without the
+  ripple of the click.
 
 ## [26.12.11] - 2026-12-11
 

@@ -21,7 +21,7 @@ SIZE = (1280, 800)
 TIMEOUT = 60_000  # ms
 USER = "ifdd-demo"
 #: The pictures, in the order of the table in step 5 of README_1st.
-PICTURES = ("ui-dashboard.png", "ui-products.png", "grafana-overview.png")
+PICTURES = ("ui-dashboard.png", "ui-products.png", "grafana-overview.png", "grafana-object.png")
 GRAFANA_TITLE = "IFDD series overview"
 
 
@@ -95,6 +95,9 @@ def take(installation: Path, target: Path) -> None:
             if answer.value.status != 200:
                 raise RuntimeError(f"be answered HTTP {answer.value.status}")
             page.locator("tbody tr").first.wait_for()
+            # No ripple of the click on the menu in the picture.
+            page.mouse.move(width - 1, height - 1)
+            page.wait_for_timeout(1_000)
             page.screenshot(path=str(target / PICTURES[1]))
 
             step = "grafana"
@@ -105,6 +108,15 @@ def take(installation: Path, target: Path) -> None:
             # A row of the table: the @id of an object in be (ifdd_id), not "No data".
             page.get_by_text(re.compile("^" + re.escape(f"{be}/"))).first.wait_for()
             page.screenshot(path=str(target / PICTURES[2]))
+
+            step = "grafana object"
+            # Grafana selects the first object; its series table lists temperature
+            # and humidity of ct ts-climate, the panel above draws them.
+            page.goto(f"{grafana}/d/ifdd-object")
+            page.get_by_text(re.compile(r"/temperature$")).first.wait_for()
+            page.locator("canvas").first.wait_for()
+            page.wait_for_timeout(2_000)  # uPlot draws the lines after the canvas appears
+            page.screenshot(path=str(target / PICTURES[3]))
         except Exception as error:  # noqa: BLE001 - the page that failed matters, not the type
             if page is not None:
                 # What the page showed when the check failed; uploaded with the pictures.
