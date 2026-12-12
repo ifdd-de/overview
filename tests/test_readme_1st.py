@@ -234,6 +234,8 @@ def test_the_blocks_run(tmp_path: Path) -> None:
     tail = "\n".join(result.stdout.splitlines()[-80:])
     code = result.returncode
     assert code == 0, f"failed in {failed_block(result.stdout)}:\n{tail}"
+    # Shown with pytest -rP: which blocks ran, as evidence in the CI log.
+    print("\n".join(re.findall(r"^>>> \S+$", result.stdout, flags=re.MULTILINE)))
 
 
 @pytest.mark.skipif(LEVEL < 2, reason="IFDD_README_LEVEL < 2")

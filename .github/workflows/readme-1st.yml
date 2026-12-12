@@ -41,7 +41,7 @@ jobs:
       - name: Test
         env:
           IFDD_README_LEVEL: "2"
-        run: pytest -v tests/
+        run: pytest -v -rP tests/
 
   with-docker:
     name: Level 3 (Docker)
@@ -70,4 +70,4 @@ jobs:
       - name: Test
         env:
           IFDD_README_LEVEL: "3"
-        run: pytest -v tests/
+        run: pytest -v -rP tests/
