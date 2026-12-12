@@ -130,11 +130,18 @@ def _in_code(text: str) -> list[bool]:
     return flags
 
 
+def browsers_path() -> str:
+    """Where Playwright keeps the browsers for this test (its default in the home directory)."""
+    return os.environ.get("PLAYWRIGHT_BROWSERS_PATH") or str(Path.home() / ".cache" / "ms-playwright")
+
+
 def script(blocks: list[Block], levels: set[str], shots: str = "") -> str:
     """One bash script of the selected blocks, each announced by its place.
 
     With shots, a screenshot marker runs tests/screenshots.py with the Python of
-    this test (it has Playwright) for the installation of README_1st.
+    this test (it has Playwright) for the installation of README_1st. The script
+    runs in the fresh home directory, so it gets the browsers of this test's home
+    through PLAYWRIGHT_BROWSERS_PATH.
     """
     parts = ["set -euo pipefail"]
     for block in blocks:
@@ -143,8 +150,8 @@ def script(blocks: list[Block], levels: set[str], shots: str = "") -> str:
             parts.append(block.code)
         elif block.marker == "screenshots" and shots:
             parts.append(f"printf '\\n>>> %s:%s\\n' {block.page} {block.line}")
-            command = [sys.executable, str(SCREENSHOTS), "$IFDD_INST", shots]
-            parts.append(" ".join(shlex.quote(c) if c != "$IFDD_INST" else '"$IFDD_INST"' for c in command))
+            command = [f"PLAYWRIGHT_BROWSERS_PATH={browsers_path()}", sys.executable, str(SCREENSHOTS)]
+            parts.append(" ".join(shlex.quote(c) for c in command) + f' "$IFDD_INST" {shlex.quote(shots)}')
     return "\n".join(parts) + "\n"
 
 
@@ -245,6 +252,8 @@ def test_the_screenshot_marker_runs_only_when_asked() -> None:
     assert "screenshots.py" not in script(blocks, {"run", "full"})
     with_shots = script(blocks, {"run", "full"}, "/tmp/shots")
     assert '"$IFDD_INST" /tmp/shots' in with_shots
+    # The fresh home directory of the blocks has no browsers of Playwright.
+    assert f"PLAYWRIGHT_BROWSERS_PATH={browsers_path()} " in with_shots
     assert ">>> %s:%s" in with_shots
 
 
