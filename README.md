@@ -19,6 +19,9 @@ The website [ifdd.de](https://ifdd.de) gives a short overview, explains the
 [`example` namespace](https://ifdd.de/example/) and lists the repositories and Python
 packages.
 
+**New here?** [README_1st_en.md](README_1st_en.md) ([Deutsch](README_1st_de.md)) gets
+an installation running on one Linux machine and gives a first overview of the system.
+
 ---
 
 ## The idea in three sentences
@@ -61,12 +64,14 @@ repositories of `ifdd-de` in two diagrams.
 
 | Path | Contents |
 | --- | --- |
+| `README_1st_en.md`, `README_1st_de.md` | Quick start on one machine and first overview (English, German) |
 | `docs/concepts/` | The ideas: introduction, naming, namespace, repositories |
 | `docs/decisions/` | Architecture decision records, newest last |
 | `brand/` | Logo generator and generated assets |
 | `README_logos.md` | How to regenerate the brand assets |
 | `HISTORY_ifdd.md` | Where this comes from, and what was learned |
 | `tools/diagrams/` | Renders the PlantUML diagrams of `docs/` and checks the SVGs |
+| `tests/` | Runs the shell blocks of the README_1st pages (`IFDD_README_LEVEL` 1 to 3) |
 
 New descriptive material about `ifdd.de` belongs in `ifdd-de/overview`. Implementations
 get their own repository in the same organisation and link back to the concept they

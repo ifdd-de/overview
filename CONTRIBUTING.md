@@ -12,7 +12,12 @@ organisation and links back here.
 
 ## Conventions
 
-- **Language:** English, including file names and headings.
+- **Language:** English, including file names and headings. One exception:
+  `README_1st_de.md` is the German twin of `README_1st_en.md`; a change to one
+  page needs the same change in the other, with identical shell blocks.
+- **Shell blocks of the README_1st pages** carry a marker in the line before
+  them (`<!-- test: run -->`, `full` or `skip, <reason>`) and are run by
+  `tests/test_readme_1st.py`; see its docstring for the levels.
 - **Claims:** anything not verifiable from a linked source is marked `[VERIFY]`.
   Removing such a marker requires naming the source.
 - **Decisions are append-only.** A superseded decision stays in place and gets a

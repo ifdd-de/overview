@@ -1,0 +1,73 @@
+name: README_1st
+
+# Runs the shell blocks of README_1st_en.md and README_1st_de.md
+# (tests/test_readme_1st.py). Levels 1 and 2 (no Docker) on every change and
+# once a week, level 3 (build, start and test an installation) by hand and once
+# a week: a new release of meta or of a template can break the pages without a
+# change here.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "41 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  without-docker:
+    name: Levels 1 and 2 (no Docker)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+
+      - name: Install pytest
+        run: pip install -r tests/requirements.txt
+
+      - name: Test
+        env:
+          IFDD_README_LEVEL: "2"
+        run: pytest -v tests/
+
+  with-docker:
+    name: Level 3 (Docker)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Free disk space
+        run: |
+          # The images and the build cache take tens of gigabytes; the
+          # runner's preinstalled SDKs are not needed here.
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+
+      - name: Install pytest
+        run: pip install -r tests/requirements.txt
+
+      - name: Test
+        env:
+          IFDD_README_LEVEL: "3"
+        run: pytest -v tests/
