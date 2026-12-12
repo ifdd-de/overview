@@ -24,6 +24,9 @@ releases before 26.11.11 followed `YY.MM.N`. Earlier tags of this repository
   Keycloak session of the ui the login form did not appear (single sign-on).
   A failed check leaves `failed-<step>.png`; the artifact is uploaded after a
   failure too.
+- Screenshots: the Grafana picture waits for a row of "Objects with time
+  series" (an @id of be) instead of five seconds; "No data" fails the check
+  (ts 26.12.11, re-tagged on 2026-12-12, fixes the query).
 
 ## [26.12.11] - 2026-12-11
 
