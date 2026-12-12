@@ -76,10 +76,12 @@ jobs:
         run: pytest -v -rP tests/
 
       # The pictures of docs/screenshots/; they go into the repository by hand
-      # (a pull request after a look at them), not from this workflow.
+      # (a pull request after a look at them), not from this workflow. After a
+      # failed check the artifact holds the pictures so far and failed-<step>.png.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
         with:
           name: screenshots
           path: screenshots/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 30

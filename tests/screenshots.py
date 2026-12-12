@@ -68,13 +68,20 @@ def take(installation: Path, target: Path) -> None:
     width, height = SIZE
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
-        try:
+        page = None
+        step = "start"
+
+        def fresh_page():
+            # A context of its own: without the Keycloak session of the ui, the
+            # login form appears again (single sign-on would skip it).
             context = browser.new_context(
                 locale="en-US", viewport={"width": width, "height": height}, ignore_https_errors=True
             )
             context.set_default_timeout(TIMEOUT)
-            page = context.new_page()
+            return context.new_page()
 
+        try:
+            page = fresh_page()
             step = "ui dashboard"
             login(page, ui, ui, password)
             # The version of be appears only when /prot_version answers (roles in the token).
@@ -91,12 +98,16 @@ def take(installation: Path, target: Path) -> None:
             page.screenshot(path=str(target / PICTURES[1]))
 
             step = "grafana"
+            page = fresh_page()
             login(page, f"{grafana}/login/generic_oauth", grafana, password)
             page.goto(f"{grafana}/d/ifdd-overview")
             page.get_by_text(GRAFANA_TITLE).first.wait_for()
             page.wait_for_timeout(5_000)  # the panels load their series after the title
             page.screenshot(path=str(target / PICTURES[2]))
         except Exception as error:  # noqa: BLE001 - the page that failed matters, not the type
+            if page is not None:
+                # What the page showed when the check failed; uploaded with the pictures.
+                page.screenshot(path=str(target / f"failed-{step.replace(' ', '-')}.png"))
             raise SystemExit(f"screenshot '{step}' failed: {error}") from error
         finally:
             browser.close()

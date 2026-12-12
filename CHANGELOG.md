@@ -20,6 +20,10 @@ releases before 26.11.11 followed `YY.MM.N`. Earlier tags of this repository
 - Screenshots: the script gets the browsers of Playwright through
   `PLAYWRIGHT_BROWSERS_PATH`; the blocks run in a fresh home directory without
   them (first run of level 3 on 2026-12-12).
+- Screenshots: Grafana signs in from a fresh browser context; with the
+  Keycloak session of the ui the login form did not appear (single sign-on).
+  A failed check leaves `failed-<step>.png`; the artifact is uploaded after a
+  failure too.
 
 ## [26.12.11] - 2026-12-11
 
