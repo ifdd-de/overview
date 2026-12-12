@@ -1,0 +1,15 @@
+# Changelog
+
+The version scheme follows the other IFDD repositories: `YY.MM.N`. Earlier
+tags of this repository (up to v26.11.2) have no entries here.
+
+## [26.12.11] - 2026-12-11
+
+- Version aligned across all ifdd-de repositories (26.12.11).
+- `README_1st_en.md` and `README_1st_de.md`: a running installation on one
+  Linux machine in a few copyable shell blocks, and a first overview of the
+  system; linked from `README.md`.
+- `tests/test_readme_1st.py` with the workflow `readme-1st.yml`: both pages
+  have the same shell blocks, the blocks pass `bash -n` and run (levels 2 and
+  3), the links exist.
+- `CONTRIBUTING.md`: the German page as the one exception to English.
