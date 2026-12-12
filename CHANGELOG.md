@@ -6,6 +6,8 @@ tags of this repository (up to v26.11.2) have no entries here.
 ## [Unreleased]
 
 - README_1st: the honesty notes name the first run of level 3 on GitHub.
+- `test_the_blocks_run` lists the blocks that ran; the workflow shows it
+  (`pytest -rP`).
 
 ## [26.12.11] - 2026-12-11
 
