@@ -17,6 +17,9 @@ releases before 26.11.11 followed `YY.MM.N`. Earlier tags of this repository
   marker in step 5 when `IFDD_README_SCREENSHOTS` is set; the workflow
   uploads them as the artifact `screenshots` (Playwright pinned in
   `tests/requirements-full.txt`).
+- Screenshots: the script gets the browsers of Playwright through
+  `PLAYWRIGHT_BROWSERS_PATH`; the blocks run in a fresh home directory without
+  them (first run of level 3 on 2026-12-12).
 
 ## [26.12.11] - 2026-12-11
 
