@@ -304,8 +304,8 @@ von Hand und einmal pro Woche ([Workflow](.github/workflows/readme-1st.yml)):
   Kopien des Release-Stands (alle Templates und meta in den Kopien mit
   `v26.12.11` getaggt), unter Ubuntu mit uv 0.11.32, Python 3.14.6 für meta,
   git 2.43.
-- Noch nicht geprüft: Stufe 3. Ihre Blöcke sind die Schritte, die der
-  Integrationslauf von `meta` ausführt, aber diese Seite ist so, wie sie
-  dasteht, noch auf keiner Maschine mit Docker gelaufen.
+- Geprüft auf GitHub (`ubuntu-latest`, 2026-12-12, meta und Templates
+  `v26.12.11`): Stufe 1 und 2 im Pull Request und auf `main`, Stufe 3 von Hand
+  gestartet; Stufe 3 hat alle Blöcke in 9 Minuten ausgeführt, der Job dauerte 11.
 - Nicht geprüft: Debian, Docker aus den Paketen einer Distribution, die
   Anmeldungen im Browser aus Schritt 5.
