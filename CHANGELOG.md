@@ -3,6 +3,10 @@
 The version scheme follows the other IFDD repositories: `YY.MM.N`. Earlier
 tags of this repository (up to v26.11.2) have no entries here.
 
+## [Unreleased]
+
+- README_1st: the honesty notes name the first run of level 3 on GitHub.
+
 ## [26.12.11] - 2026-12-11
 
 - Version aligned across all ifdd-de repositories (26.12.11).

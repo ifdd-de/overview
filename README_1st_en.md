@@ -291,7 +291,8 @@ level 3 by hand and once a week ([workflow](.github/workflows/readme-1st.yml)):
 - Tested before the release 26.12.11 was tagged: levels 1 and 2 against local
   copies of the release state (all templates and meta tagged `v26.12.11` in the
   copies), on Ubuntu with uv 0.11.32, Python 3.14.6 for meta, git 2.43.
-- Not tested yet: level 3. Its blocks are the steps that the integration run of
-  `meta` performs, but this page as written has not run on a machine with Docker.
+- Tested on GitHub (`ubuntu-latest`, 2026-12-12, meta and templates
+  `v26.12.11`): levels 1 and 2 on the pull request and on `main`, level 3 run
+  by hand; level 3 ran every block in 9 minutes, the job took 11.
 - Not tested: Debian, Docker from the packages of a distribution, the browser
   logins of step 5.
