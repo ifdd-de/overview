@@ -177,6 +177,8 @@ ifdd-meta test
 
 ## 5. First login
 
+<!-- test: screenshots -->
+
 - <https://ui.demo.test/> as `ifdd-demo`; the password is in `.env`:
   `grep '^IFDD_META_DEMO_PASSWORD=' "$IFDD_INST/.env"`
 - <https://ts.demo.test/> (Grafana) and <https://wf.demo.test/> (Kestra), same user.
