@@ -30,6 +30,9 @@ releases before 26.11.11 followed `YY.MM.N`. Earlier tags of this repository
 - Screenshots: a fourth picture, `grafana-object.png` (dashboard IFDD object
   with the curves of the first object); the list of products without the
   ripple of the click.
+- README_1st: step 5 shows the four pictures ("What to expect", German "Das
+  erwartet Dich") from `docs/screenshots/`; the link test also checks `href`
+  and `src` of HTML links and images.
 
 ## [26.12.11] - 2026-12-11
 

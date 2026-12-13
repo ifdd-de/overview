@@ -198,6 +198,16 @@ Browser lesen den Zertifikatsspeicher beim Start; nach `local-setup` neu
 starten. Firefox und Chromium haben unter Linux einen eigenen Speicher:
 `$IFDD_RUN/work/proxy/certs/ca.crt` dort importieren.
 
+**Das erwartet Dich**, wenn alles läuft (Bilder aus Stufe 3 des Tests;
+Klick zeigt die volle Größe):
+
+| Was | Bild |
+|---|---|
+| ui: Dashboard mit der Version von be | <a href="docs/screenshots/ui-dashboard.png"><img src="docs/screenshots/ui-dashboard.png" width="360" alt="ui-Dashboard mit den Aspekten und den Versionen von ui und be"></a> |
+| ui: Produkte des erfundenen Energienetzes | <a href="docs/screenshots/ui-products.png"><img src="docs/screenshots/ui-products.png" width="360" alt="ui-Liste der Produkte des Demonetzes"></a> |
+| Grafana: Objekte mit Zeitreihen | <a href="docs/screenshots/grafana-overview.png"><img src="docs/screenshots/grafana-overview.png" width="360" alt="Grafana-Dashboard IFDD series overview mit einer Zeile je Objekt"></a> |
+| Grafana: Temperatur und Luftfeuchte eines Objekts | <a href="docs/screenshots/grafana-object.png"><img src="docs/screenshots/grafana-object.png" width="360" alt="Grafana-Dashboard IFDD object mit den Kurven eines Objekts"></a> |
+
 ## 6. Benutzer und Rechte
 
 Ein Benutzer liest oder schreibt Knoten über eine Gruppe (`ifdd_nodes_readers`,
@@ -309,5 +319,8 @@ von Hand und einmal pro Woche ([Workflow](.github/workflows/readme-1st.yml)):
 - Geprüft auf GitHub (`ubuntu-latest`, 2026-12-12, meta und Templates
   `v26.12.11`): Stufe 1 und 2 im Pull Request und auf `main`, Stufe 3 von Hand
   gestartet; Stufe 3 hat alle Blöcke in 9 Minuten ausgeführt, der Job dauerte 11.
+- Die Bilder in Schritt 5 stammen aus Stufe 3 (`tests/screenshots.py`, das
+  Artefakt `screenshots` des Workflows) und kommen von Hand nach
+  `docs/screenshots/`.
 - Nicht geprüft: Debian, Docker aus den Paketen einer Distribution, die
   Anmeldungen im Browser aus Schritt 5.
