@@ -190,6 +190,16 @@ Browsers read the trust store when they start; restart them after `local-setup`.
 Firefox and Chromium on Linux keep their own store: import
 `$IFDD_RUN/work/proxy/certs/ca.crt` there.
 
+**What to expect** once everything runs (pictures of level 3 of the test;
+click for full size):
+
+| What | Picture |
+|---|---|
+| ui: the dashboard with the version of be | <a href="docs/screenshots/ui-dashboard.png"><img src="docs/screenshots/ui-dashboard.png" width="360" alt="ui dashboard with the aspects and the versions of ui and be"></a> |
+| ui: products of the fake energy grid | <a href="docs/screenshots/ui-products.png"><img src="docs/screenshots/ui-products.png" width="360" alt="ui list of products of the demo grid"></a> |
+| Grafana: objects with time series | <a href="docs/screenshots/grafana-overview.png"><img src="docs/screenshots/grafana-overview.png" width="360" alt="Grafana dashboard IFDD series overview with one row per object"></a> |
+| Grafana: temperature and humidity of one object | <a href="docs/screenshots/grafana-object.png"><img src="docs/screenshots/grafana-object.png" width="360" alt="Grafana dashboard IFDD object with the curves of one object"></a> |
+
 ## 6. Users and rights
 
 A user reads or writes nodes through a group (`ifdd_nodes_readers`,
@@ -296,5 +306,8 @@ level 3 by hand and once a week ([workflow](.github/workflows/readme-1st.yml)):
 - Tested on GitHub (`ubuntu-latest`, 2026-12-12, meta and templates
   `v26.12.11`): levels 1 and 2 on the pull request and on `main`, level 3 run
   by hand; level 3 ran every block in 9 minutes, the job took 11.
+- The pictures of step 5 come from level 3 (`tests/screenshots.py`, the
+  artifact `screenshots` of the workflow) and are copied into
+  `docs/screenshots/` by hand.
 - Not tested: Debian, Docker from the packages of a distribution, the browser
   logins of step 5.

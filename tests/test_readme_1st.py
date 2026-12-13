@@ -52,7 +52,7 @@ SHELLS = {"bash", "sh"}
 MARKER = re.compile(r"^<!-- test: (run|full|skip, \S.*) -->$")
 SHOT_MARKER = "<!-- test: screenshots -->"
 FENCE = re.compile(r"^```(\S*)\s*$")
-LINK = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)\)")
+LINK = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)\)|<(?:a|img)\b[^>]*?\b(?:href|src)=\"([^\"]+)\"")
 RELEASE = re.compile(r"\bv\d{2}\.\d{2}\.\d+\b")
 IFDD_LINK = re.compile(r"^https://github\.com/ifdd-de/([A-Za-z0-9._-]+)(?:/(?:blob|tree)/main/([^#]+))?(?:#(.+))?$")
 
@@ -117,7 +117,7 @@ def anchors(text: str) -> set[str]:
 def links(path: Path) -> list[str]:
     text = path.read_text(encoding="utf-8")
     outside = "\n".join(line for b, line in zip(_in_code(text), text.splitlines(), strict=True) if not b)
-    return LINK.findall(outside)
+    return [match.group(1) or match.group(2) for match in LINK.finditer(outside)]
 
 
 def _in_code(text: str) -> list[bool]:
@@ -238,6 +238,12 @@ def test_relative_links_and_anchors_exist(page: Path) -> None:
 def test_parse_finds_an_unmarked_block_and_the_marker_of_the_next() -> None:
     text = "```bash\ntrue\n```\n\n<!-- test: skip, why -->\n```bash\nfalse\n```\n"
     assert [b.marker for b in parse(text)] == ["", "skip"]
+
+
+def test_links_include_html_links_and_images(tmp_path: Path) -> None:
+    page = tmp_path / "x.md"
+    page.write_text('| a | <a href="p/full.png"><img src="p/thumb.png" width="9" alt="x"></a> |\n[t](t.md)\n')
+    assert links(page) == ["p/full.png", "p/thumb.png", "t.md"]
 
 
 def test_slug_matches_github() -> None:
