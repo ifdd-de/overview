@@ -44,6 +44,28 @@ The name of a domain context is written like a DNS name and read from right to l
 `breaker.grid.example.ifdd.de` belongs to `grid`, which belongs to `example`. The
 name does not have to resolve in DNS; it only has to be unique and readable.
 
+## One object, several views
+
+The aspects follow in part the structuring principles of IEC 81346: one thing is
+described from several sides, each in its own context.
+
+- **Function** — what an object does, described without the device that does it.
+  The function of a transformer is to transform one voltage level into another.
+  The function carries the **required values**, e.g. the power to transform.
+- **Product** — the physical thing that provides a function: the transformer with
+  weight, serial number, model and its **rated values** from the rating plate.
+- **Location** — where a product is. Locations form a tree (`isPartOf`,
+  `hasPart`); zones such as a heating circuit may overlap and are linked apart
+  from the tree (`inZone`, `zoneHas`).
+
+A function is an object of its own, linked to the products that provide it
+(`providesFunction`, `implementedBy`). When a transformer is replaced, the
+function and its history stay; only the link changes, and two products can
+provide one function together. `consumer` names what takes the result of a
+function (the grid a transformer feeds), `usedBy` the products or functions that
+need it. Measured values are neither required nor rated: they are time series in
+`ts`.
+
 ## From the source to JSON-LD
 
 A source speaks its own format. Something has to translate it into documents that
@@ -119,7 +141,7 @@ The rules are short:
 A client without a matching pattern simply does not see that part of the object;
 lists leave it out and count only what is visible. Asking for a context directly
 without the pattern gives `403`, not `404`: the existence of a context is not a
-secret, its content is. People get patterns through groups (`ifdd_ctx_<pattern>`),
+secret, its content is. People get patterns through groups (`ctx_<pattern>`),
 services through their client roles.
 
 ## Only one domain is boring

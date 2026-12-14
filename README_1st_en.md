@@ -181,7 +181,12 @@ ifdd-meta test
 
 - <https://ui.demo.test/> as `ifdd-demo`; the password is in `.env`:
   `grep '^IFDD_META_DEMO_PASSWORD=' "$IFDD_INST/.env"`
-- <https://ts.demo.test/> (Grafana) and <https://wf.demo.test/> (Kestra), same user.
+- <https://ts.demo.test/> (Grafana), same user.
+- <https://wf.demo.test/> (Kestra) asks twice: first Keycloak, as `ifdd-demo`
+  (login gate of the proxy); then Kestra's own login form, **not** as
+  `ifdd-demo` but as `admin@example.org` (`IFDD_WF_ADMIN_USER`) with
+  `IFDD_WF_ADMIN_PASSWORD`:
+  `grep '^IFDD_WF_ADMIN_' "$IFDD_RUN/work/wf/.env"`
 - <https://id.demo.test/admin/> (Keycloak admin console): user and password are
   `IFDD_KEYCLOAK_ADMIN_USER` and `IFDD_KEYCLOAK_ADMIN_PASSWORD` in
   `$IFDD_RUN/work/keycloak/.env`.

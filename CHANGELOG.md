@@ -5,8 +5,13 @@ variant (0 development/demo, 1 first production variant, …), Y the attempt;
 releases before 26.11.11 followed `YY.MM.N`. Earlier tags of this repository
 (up to v26.11.2) have no entries here.
 
-## [Unreleased]
+## [26.12.12] - 2026-12-13
 
+- Version aligned across all ifdd-de repositories (26.12.12).
+- Concept 00: new section on the views of an object (function, product,
+  location; in part after IEC 81346) with required and rated values,
+  zones and the links between functions and products.
+- Concept 00: context groups are `ctx_<pattern>`.
 - README_1st: the honesty notes name the first run of level 3 on GitHub.
 - `test_the_blocks_run` lists the blocks that ran; the workflow shows it
   (`pytest -rP`).
@@ -33,6 +38,11 @@ releases before 26.11.11 followed `YY.MM.N`. Earlier tags of this repository
 - README_1st: step 5 shows the four pictures ("What to expect", German "Das
   erwartet Dich") from `docs/screenshots/`; the link test also checks `href`
   and `src` of HTML links and images.
+- README_1st (en/de), step 5: Kestra asks twice; its own login form takes
+  `IFDD_WF_ADMIN_USER` (`admin@example.org` in the demo), not `ifdd-demo`.
+- ADR 0004 "Post-quantum cryptography": TLS 1.3 with a hybrid key exchange,
+  SSH, backups, certificates (P-384), databases, and the known gaps (Java
+  before JDK 27, RS256 tokens).
 
 ## [26.12.11] - 2026-12-11
 
