@@ -70,6 +70,7 @@ repositories of `ifdd-de` in two diagrams.
 | `brand/` | Logo generator and generated assets |
 | `README_logos.md` | How to regenerate the brand assets |
 | `HISTORY_ifdd.md` | Where this comes from, and what was learned |
+| `RELEASES.md` | Release rounds of all repositories, newest first, in short |
 | `tools/diagrams/` | Renders the PlantUML diagrams of `docs/` and checks the SVGs |
 | `tests/` | Runs the shell blocks of the README_1st pages (`IFDD_README_LEVEL` 1 to 3) |
 
@@ -97,6 +98,8 @@ implement.
 
 Early and open. The concepts are written, and the implementation repositories are being
 set up. Expect the naming rules to stay stable and everything else to move.
+
+→ [What changed in each release round](RELEASES.md)
 
 ## Contributing
 
