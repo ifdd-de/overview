@@ -15,6 +15,30 @@ details are in the `CHANGELOG.md` of each repository.
 
 This page is kept by hand: add a section when a release round is tagged.
 
+## 26.12.14 – 2026-12-31
+
+- `meta`: the description of an installation has one block per service with
+  everything about it (host, reference, settings); a service that is not named
+  is not installed. Examples to copy: `static`, `core`, `timeseries`, `full`.
+- `meta`: services can be added to a running installation and removed from it.
+  `create` makes what is missing, `update` also takes changed values along.
+- `ts`, `wf` and `lab` run without `be`.
+- `proxy`: a new certificate from the local CA that is already there.
+- Security: Keycloak 26.8.4 (CVE-2026-127227, account takeover with an external
+  identity provider), Grafana 13.4.1 (CVE-2026-142621), Traefik v3.8.3 and
+  Kestra v2.1.3. `ifdd-meta build` fetches every upstream image again, so the
+  glibc fix for CVE-2026-136270 reaches hosts that have older images.
+- Packages raised everywhere, among them FastAPI 0.170 in `be-core` and
+  `ts-core`, react-admin 5.15.9 in `ui`, JupyterHub 6.3 in `lab`.
+- Upgrade: rewrite `installation.yaml`; `ifdd-meta compile` lists every place,
+  the table is in the CHANGELOG of `meta`. Running instances keep their values.
+- Upgrade of `wf`: dump the database first, and compare your own flows with the
+  migration guide of Kestra for 2.1.
+
+Tagged: `be`, `be-core`, `ct`, `keycloak`, `lab`, `meta`, `model`,
+`overview`, `proxy`, `schema`, `ts`, `ts-api`, `ts-core`, `type`, `ui`,
+`unit`, `wf`.
+
 ## 26.12.13 – 2026-12-31
 
 - `be-core`: a write is committed before the answer is sent; lists filter by

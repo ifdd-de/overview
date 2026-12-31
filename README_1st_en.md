@@ -121,10 +121,21 @@ hosts:
 tls: local-ca
 realm: ifdd
 context_root: ifdd.de
-services: [proxy, keycloak, be, ui, schema, type, unit, ct, ts, ts-api, wf, model]
-wf_git: local
 templates:
   ref: $TAG
+services:
+  proxy: {}
+  keycloak: {}
+  be: {}
+  ui: {}
+  schema: {}
+  type: {}
+  unit: {}
+  ct: {}
+  ts: {}
+  ts-api: {}
+  wf: {}
+  model: {}
 EOF
 (umask 077; printf 'IFDD_META_WORKDIR=%s\nIFDD_META_PERSIST=%s\n' "$IFDD_RUN/work" "$IFDD_RUN/state" > .env)
 ```
@@ -267,6 +278,9 @@ ifdd-meta compile installation.yaml
 ifdd-meta update --check
 ifdd-meta update
 ```
+
+A description from before 26.12.14 (services in one line, `wf_git`) stops
+`compile`; the message names every place to change and what to write there.
 
 **Remove everything:** first the lines of `/etc/hosts` and the CA (they need
 the CA file), then containers, volumes, networks and instances. `down --purge`
