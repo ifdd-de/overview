@@ -5,8 +5,11 @@ variant (0 development/demo, 1 first production variant, …), Y the attempt;
 releases before 26.11.11 followed `YY.MM.N`. Earlier tags of this repository
 (up to v26.11.2) have no entries here.
 
-## [Unreleased]
+## [26.12.13] - 2026-12-31
 
+- Version aligned across all ifdd-de repositories (26.12.13).
+- `RELEASES.md`: the round 26.12.13; `meta` added to the repositories tagged
+  with 26.12.12.
 - `RELEASES.md`: the release rounds of all repositories since the first tag
   (26.10.2), newest first, a few lines each and the tagged repositories;
   kept by hand. The tools and `website` are not listed. Linked from the
