@@ -41,7 +41,7 @@ dir="${XDG_CACHE_HOME:-$HOME/.cache}/ifdd"
 jar="$dir/plantuml-$version.jar"
 if [ ! -f "$jar" ]; then
     mkdir -p "$dir"
-    curl -fsSL -o "$jar.part" "$url"
+    curl -fsSL --retry 5 --retry-all-errors -o "$jar.part" "$url"
     check_sha "$jar.part"
     mv "$jar.part" "$jar"
 fi

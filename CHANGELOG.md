@@ -5,6 +5,15 @@ variant (0 development/demo, 1 first production variant, …), Y the attempt;
 releases before 26.11.11 followed `YY.MM.N`. Earlier tags of this repository
 (up to v26.11.2) have no entries here.
 
+## [26.12.14] - 2026-12-31
+
+- Version aligned across all ifdd-de repositories (26.12.14).
+- README_1st (en, de): the description has a block per service, the form of
+  `meta` 26.12.14; a note for descriptions in the form before.
+- `RELEASES.md`: the round 26.12.14.
+- CI: apt no longer reads the Microsoft packages of the runner image, which
+  sometimes answer 403; downloads are tried again.
+
 ## [26.12.13] - 2026-12-31
 
 - Version aligned across all ifdd-de repositories (26.12.13).
