@@ -15,6 +15,31 @@ details are in the `CHANGELOG.md` of each repository.
 
 This page is kept by hand: add a section when a release round is tagged.
 
+## 26.12.13 – 2026-12-31
+
+- `be-core`: a write is committed before the answer is sent; lists filter by
+  any field; PUT and PATCH can be bound to a condition (`expect`,
+  `If-None-Match: *`); a document can be erased with its history.
+- Several backends: `ui` links to objects of other backends and shows their
+  names (`POST /names` of `be-core`), with roles of their own in `keycloak`.
+- `ui`: no flicker when the token is renewed, sign-in returns to the page it
+  started from, aspects of your own without code changes, formatted text,
+  and groups of terms in a section of their own (`model` and `type` put
+  origin and history there).
+- Several installations on one Docker host: `prefix`, `hosts.port` and
+  `hosts.http_port` in `meta`, with the variables for them in `proxy`.
+- `be` can report every request with person and client to an OpenTelemetry
+  collector; off by default.
+- `keycloak`: the account console works, and the backup waits for the
+  database.
+- Upgrade: add the new settings of `be` to its `.env` (`ifdd-meta update`
+  names them); in a realm that is already imported, create the two new roles
+  and assign the scopes of `account-console` by hand.
+
+Tagged: `be`, `be-core`, `ct`, `keycloak`, `lab`, `meta`, `model`,
+`overview`, `proxy`, `schema`, `ts`, `ts-api`, `ts-core`, `type`, `ui`,
+`unit`, `wf`.
+
 ## 26.12.12 – 2026-12-13
 
 - Units with conversions: `model`, `unit` and `type` describe units and
@@ -36,8 +61,9 @@ This page is kept by hand: add a section when a release round is tagged.
   instance; instances of `unit` add the conversions to their own units;
   `proxy` instances with TLS 1.2 speak only TLS 1.3.
 
-Tagged: `be`, `be-core`, `ct`, `keycloak`, `lab`, `model`, `overview`,
-`proxy`, `schema`, `ts`, `ts-api`, `ts-core`, `type`, `ui`, `unit`, `wf`.
+Tagged: `be`, `be-core`, `ct`, `keycloak`, `lab`, `meta`, `model`,
+`overview`, `proxy`, `schema`, `ts`, `ts-api`, `ts-core`, `type`, `ui`,
+`unit`, `wf`.
 
 ## 26.12.11 – 2026-12-11
 
